@@ -33,7 +33,7 @@ const submit = submitter(({ email: address }) =>
   <AuthLayout>
     <template v-if="sentTo">
       <AuthHeading
-        :title="t('forgot.checkMailTitle')"
+        :title="t('account.checkMailTitle')"
         :description="t('forgot.checkMailDescription', { email: sentTo })"
       />
     </template>

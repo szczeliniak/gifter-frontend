@@ -33,11 +33,11 @@ The message of a rule is an i18n key, so a new rule needs its text in `en.json` 
 
 ## Routing
 
-A route sets the tab title with `meta.title`, and the signed-in layout moves focus to the content when the page changes.
+A route sets the tab title with `meta.title` and the page description with `meta.description`, and the signed-in layout moves focus to the content when the page changes.
 
 The signed-in user's wishlist is at `/wishlist` and a friend's at `/users/{userId}/wishlist`; both use `WishlistView`.
 
-Routes carry `requiresAuth` or `guestOnly` in their `meta`. The router guard checks them on navigation and `App.vue` applies them when the session starts or ends while a page is open, so views never redirect on their own. A guest who opens a protected page, or whose session expires on one, returns to it after signing in: the address is kept in `?redirect=`. A sign-out keeps nothing, and it asks the backend to end the login (`POST /api/auth/logout`); when that request fails, the user is signed out in the app all the same. When another account takes over the session without a sign-out in between, the signed-in layout loads the page again. The dashboard and sign-in page load with the app; the other views load on demand. When the file of such a view cannot be downloaded, e.g. after a new deployment replaced it, the router loads the whole page at the requested address.
+Routes carry `requiresAuth` or `guestOnly` in their `meta`. The router guard checks them on navigation and `App.vue` applies them when the session starts or ends while a page is open, so views never redirect on their own. `/` is the dashboard for a signed-in user; a guest who opens it, or any address that matches no route, gets the public welcome page at `/welcome` (`LandingView`), and a signed-in user who opens `/welcome` goes to the dashboard. A guest who opens a protected page, or whose session expires on one, returns to it after signing in: the address is kept in `?redirect=`. A sign-out keeps nothing, and it asks the backend to end the login (`POST /api/auth/logout`); when that request fails, the user is signed out in the app all the same. When another account takes over the session without a sign-out in between, the signed-in layout loads the page again. The dashboard and sign-in page load with the app; the other views load on demand. When the file of such a view cannot be downloaded, e.g. after a new deployment replaced it, the router loads the whole page at the requested address.
 
 ## UI and styling
 
@@ -45,7 +45,7 @@ Styling uses Tailwind utilities in the components. Theme colors, shadows, fonts 
 
 Colour pairs used for text keep a contrast of at least 4.5:1, and the edges of form controls 3:1.
 
-Messages shown next to a number have `.one` and `.many` forms in both languages, and Polish also `.few`; `plural(key, count)` picks one with `Intl.PluralRules`.
+Both languages have exactly the same keys. Messages shown next to a number have `.one`, `.few` and `.many` forms in both; English never uses `.few`, so it repeats the `.many` text to keep the keys equal. `plural(key, count)` picks a form with `Intl.PluralRules`.
 
 ## Mocks and the test account
 

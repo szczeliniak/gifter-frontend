@@ -37,7 +37,7 @@ const {
     :eyebrow="t(own ? 'wishlist.eyebrowOwn' : 'wishlist.eyebrowFriend')"
     :title="
       own
-        ? t('wishlist.titleOwn')
+        ? t('nav.wishlist')
         : t('wishlist.titleFriend', { name: owner?.name ?? t('common.friend') })
     "
     :description="t(own ? 'wishlist.descriptionOwn' : 'wishlist.descriptionFriend')"

@@ -7,8 +7,8 @@ import ProfileCard from "./ProfileCard.vue";
 const props = defineProps<{ owner: WishlistOwner }>();
 const { t } = useI18n();
 const counts = computed(() => [
-  { label: t("owner.received"), value: props.owner.receivedCount },
-  { label: t("owner.given"), value: props.owner.givenCount },
+  { label: t("history.RECEIVED"), value: props.owner.receivedCount },
+  { label: t("history.GIVEN"), value: props.owner.givenCount },
 ]);
 </script>
 

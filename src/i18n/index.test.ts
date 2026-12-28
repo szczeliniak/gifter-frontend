@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { formatDate, plural, setLocale, t, type MessageKey } from ".";
 import en from "./en.json";
 import pl from "./pl.json";
@@ -28,23 +28,12 @@ describe("plural", () => {
   });
 });
 
-describe("plural fallback", () => {
-  it("uses the many form when the language has no form for the category", () => {
-    vi.spyOn(Intl.PluralRules.prototype, "select").mockReturnValue("few");
-
-    expect(plural("dashboard.wishesToDiscover", 3)).toBe("wishes to discover");
-  });
-});
-
 describe("messages", () => {
-  const withoutFew = (keys: string[]) => keys.filter((key) => !key.endsWith(".few")).sort();
-
-  it("have the same keys in both languages, apart from the Polish .few forms", () => {
-    expect(withoutFew(Object.keys(en))).toEqual(withoutFew(Object.keys(pl)));
-    expect(Object.keys(en).filter((key) => key.endsWith(".few"))).toEqual([]);
+  it("have the same keys in both languages", () => {
+    expect(Object.keys(en).sort()).toEqual(Object.keys(pl).sort());
   });
 
-  it("have a .one and a .many form for every plural message in both languages", () => {
+  it("have a .one, a .few and a .many form for every plural message in both languages", () => {
     const bases = Object.keys(pl)
       .filter((key) => key.endsWith(".many"))
       .map((key) => key.slice(0, -".many".length));
@@ -52,6 +41,7 @@ describe("messages", () => {
     for (const messages of [en, pl] as Record<string, string>[]) {
       for (const base of bases) {
         expect(messages).toHaveProperty([`${base}.one`]);
+        expect(messages).toHaveProperty([`${base}.few`]);
         expect(messages).toHaveProperty([`${base}.many`]);
       }
     }

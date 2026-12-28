@@ -67,6 +67,11 @@ gift suggestions. Once a handover is confirmed, the gift appears in the history 
 - Friends see only how many gifts a person has received and given, on that person's wishlist, next
   to their name and description.
 
+## Welcome page
+
+- A guest who opens the app sees a public page instead of the sign-in form. It explains the idea, the four steps from a wish to a handover, the main features and who sees what, and links to registration and sign-in.
+- A signed-in user opening `/` sees the dashboard.
+
 ## General
 
 - The interface is in Polish and English.

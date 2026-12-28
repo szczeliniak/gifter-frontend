@@ -9,6 +9,7 @@ import DashboardView from "./views/DashboardView.vue";
 declare module "vue-router" {
   interface RouteMeta {
     title?: MessageKey;
+    description?: MessageKey;
     requiresAuth?: boolean;
     guestOnly?: boolean;
   }
@@ -63,6 +64,12 @@ export const router = createRouter({
       ],
     },
     {
+      path: "/welcome",
+      name: "welcome",
+      meta: { description: "landing.metaDescription" },
+      component: () => import("./views/LandingView.vue"),
+    },
+    {
       path: "/sign-in",
       name: "sign-in",
       component: SignInView,
@@ -83,7 +90,7 @@ export const router = createRouter({
     {
       path: "/reset-password",
       name: "reset-password",
-      meta: { title: "title.resetPassword" },
+      meta: { title: "reset.newPassword" },
       component: () => import("./views/ResetPasswordView.vue"),
     },
     {
@@ -100,6 +107,8 @@ export const router = createRouter({
 router.beforeEach((to) => {
   const { signedIn, currentUser } = useSession();
 
+  if (to.name === "home" && !signedIn.value) return { name: "welcome" };
+  if (to.name === "welcome" && signedIn.value) return { name: "home" };
   if (to.meta.requiresAuth && !signedIn.value) return signInRoute(to.fullPath);
   if (to.meta.guestOnly && signedIn.value) return { name: "home" };
   if (to.name === "user-wishlist" && to.params["userId"] === currentUser.value?.id) {

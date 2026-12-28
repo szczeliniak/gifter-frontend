@@ -5,7 +5,7 @@ import en from "./en.json";
 import pl from "./pl.json";
 
 export type Locale = "en" | "pl";
-export type MessageKey = Exclude<keyof typeof pl, `${string}.few`>;
+export type MessageKey = keyof typeof pl;
 
 const messages = { en, pl } satisfies Record<Locale, Record<MessageKey, string>>;
 const forms: Record<Locale, Record<string, string | undefined>> = messages;
@@ -34,10 +34,12 @@ type PluralKey = MessageKey extends infer Key
     : never
   : never;
 
+// Both languages carry the same keys, so English has a `.few` form too, equal to `.many`: its plural
+// rules never pick it.
 export function plural(key: PluralKey, count: number) {
   const category = new Intl.PluralRules(locale.value).select(count);
   const form = category === "one" || category === "few" ? category : "many";
-  return forms[locale.value][`${key}.${form}`] ?? t(`${key}.many`);
+  return t(`${key}.${form}`);
 }
 
 export function formatDate(date: string) {

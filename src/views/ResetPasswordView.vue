@@ -45,7 +45,7 @@ const submit = submitter(({ password: chosen }) => {
   if (typeof token !== "string") return;
   return mutate({
     request: () => reset(token, chosen),
-    errorKey: "toast.resetPasswordError",
+    errorKey: "toast.changePasswordError",
     onSuccess: (result) => {
       outcome.value = result;
       // The backend no longer accepts the tokens issued before, so a running session is over.
@@ -58,7 +58,7 @@ const submit = submitter(({ password: chosen }) => {
 <template>
   <AuthLayout>
     <AuthHeading :title="t(texts.title)" :description="t(texts.description)" />
-    <AuthForm v-if="!outcome" :submit-label="t('reset.submit')" :busy="busy" @submit="submit">
+    <AuthForm v-if="!outcome" :submit-label="t('password.change')" :busy="busy" @submit="submit">
       <NewPasswordField
         v-model="password"
         :label="t('reset.newPassword')"

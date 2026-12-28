@@ -50,7 +50,7 @@ const submit = submitter((input) =>
   <AuthLayout>
     <template v-if="registeredEmail">
       <AuthHeading
-        :title="t('register.checkMailTitle')"
+        :title="t('account.checkMailTitle')"
         :description="t('register.checkMailDescription', { email: registeredEmail })"
       />
       <TextLink :to="{ name: 'sign-in' }">{{ t("register.backToSignIn") }}</TextLink>

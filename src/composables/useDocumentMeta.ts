@@ -8,10 +8,10 @@ export function useDocumentMeta() {
 
   watchEffect(() => {
     document.documentElement.lang = locale.value;
-    const { title } = route.meta;
+    const { title, description } = route.meta;
     document.title = title ? `${t(title)} — Gifter` : t("app.title");
     document
       .querySelector<HTMLMetaElement>('meta[name="description"]')
-      ?.setAttribute("content", t("app.metaDescription"));
+      ?.setAttribute("content", t(description ?? "app.metaDescription"));
   });
 }

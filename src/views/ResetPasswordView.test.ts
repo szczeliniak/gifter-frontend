@@ -80,7 +80,7 @@ describe("ResetPasswordView", () => {
     expect(mocks.signOut).not.toHaveBeenCalled();
     expect(mocks.withFeedback).toHaveBeenCalledExactlyOnceWith(
       expect.any(Promise),
-      "toast.resetPasswordError",
+      "toast.changePasswordError",
       undefined,
     );
   });

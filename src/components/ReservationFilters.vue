@@ -8,9 +8,9 @@ const { t } = useI18n();
 
 const filters = [
   { value: "ALL", label: "reservations.filter.all" },
-  { value: "ACTIVE", label: "reservations.filter.active" },
-  { value: "EXPIRED", label: "reservations.filter.expired" },
-  { value: "CANCELLED", label: "reservations.filter.cancelled" },
+  { value: "ACTIVE", label: "reservations.status.ACTIVE" },
+  { value: "EXPIRED", label: "reservations.status.EXPIRED" },
+  { value: "CANCELLED", label: "reservations.status.CANCELLED" },
 ] as const;
 </script>
 

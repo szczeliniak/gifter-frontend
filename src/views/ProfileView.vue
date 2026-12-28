@@ -36,7 +36,7 @@ const {
       <div v-if="profile" class="flex flex-wrap gap-2">
         <AppButton @click="modal = 'edit'">{{ t("profile.edit") }}</AppButton>
         <AppButton variant="secondary" @click="openWithPassword('password')">
-          {{ t("password.title") }}
+          {{ t("password.change") }}
         </AppButton>
       </div>
     </template>

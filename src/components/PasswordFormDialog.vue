@@ -35,10 +35,10 @@ const submit = submitter((values) => emit("submit", values.current, values.chose
 
 <template>
   <FormDialog
-    :title="t('password.title')"
+    :title="t('password.change')"
     :description="t('password.description')"
     :cancel-label="t('common.cancel')"
-    :submit-label="t('reset.submit')"
+    :submit-label="t('password.change')"
     :busy="busy"
     @submit="submit"
     @close="emit('close')"
