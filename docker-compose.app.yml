@@ -1,7 +1,7 @@
 services:
   app:
     build: .
-    image: gifter-web
+    image: gifter-frontend
     ports:
       - "${APP_PORT:-8080}:80"
     environment:

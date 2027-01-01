@@ -32,8 +32,8 @@ The app is at `http://localhost:8080`; set `APP_PORT` for another port. Run the 
 nginx passes `/api` on to `API_URL`, which is read when the container starts and is WireMock by default. To use a backend running on the host, give its address as seen from the container, without a trailing slash: `API_URL=http://host.docker.internal:8081`. Set it for this command only: a `localhost` address left in the shell for `npm run dev` points at the container itself. Without Compose the variable is required:
 
 ```sh
-docker build -t gifter-web .
-docker run -p 8080:80 -e API_URL=https://api.example.com gifter-web
+docker build -t gifter-frontend .
+docker run -p 8080:80 -e API_URL=https://api.example.com gifter-frontend
 ```
 
 ## Scripts

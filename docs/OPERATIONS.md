@@ -23,7 +23,7 @@ A newer push to the same branch cancels the run in progress.
 
 ### Docker image
 
-The image is published to Docker Hub as `<username>/gifter-web`, for `linux/amd64`:
+The image is published to Docker Hub as `<username>/<repository>`, where the repository is the value of the `DOCKERHUB_REPOSITORY` secret, for `linux/amd64`:
 
 | Event             | Tags of the image                       |
 | ----------------- | --------------------------------------- |
@@ -31,19 +31,20 @@ The image is published to Docker Hub as `<username>/gifter-web`, for `linux/amd6
 | published release | the Git tag of the release and `latest` |
 | push elsewhere    | built only, not published               |
 
-Publishing needs two secrets, added under **Settings → Secrets and variables → Actions** of the repository:
+Publishing needs three secrets, added under **Settings → Secrets and variables → Actions** of the repository:
 
 - `DOCKERHUB_USERNAME`: the Docker Hub user,
-- `DOCKERHUB_TOKEN`: an access token of that user that may write.
+- `DOCKERHUB_TOKEN`: an access token of that user that may write,
+- `DOCKERHUB_REPOSITORY`: the name of the Docker Hub repository, such as `gifter-frontend`.
 
-For a private image, create the `gifter-web` repository on Docker Hub before the first push.
+For a private image, create the repository named in `DOCKERHUB_REPOSITORY` on Docker Hub before the first push.
 
 To release a version, publish a GitHub release with a new tag, such as `v1.2.0`; the tag must not contain `/` or `+`, which an image tag cannot hold. A saved draft publishes nothing. `latest` follows the release published last, also when it is a pre-release or a fix of an older version.
 
 A published image runs like a locally built one:
 
 ```sh
-docker run -p 8080:80 -e API_URL=https://api.example.com <username>/gifter-web:latest
+docker run -p 8080:80 -e API_URL=https://api.example.com <username>/<repository>:latest
 ```
 
 ### Dependency updates
