@@ -45,8 +45,8 @@ const features: {
     <header
       class="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-8 py-6 max-md:px-[22px] max-md:py-[18px]"
     >
-      <BrandLogo :to="{ name: 'welcome' }" />
-      <nav class="flex items-center gap-3" :aria-label="t('landing.nav')">
+      <BrandLogo :to="{ name: 'home' }" />
+      <nav class="flex items-center gap-3" :aria-label="t('home.nav')">
         <LanguageSwitcher class="max-md:hidden" />
         <AppButton :to="{ name: 'sign-in' }" variant="secondary">
           {{ t("account.signIn") }}
@@ -63,20 +63,20 @@ const features: {
         <div class="max-w-[560px]">
           <AppPill tone="hero">
             <AppIcon name="sparkle" />
-            {{ t("landing.eyebrow") }}
+            {{ t("home.eyebrow") }}
           </AppPill>
           <h1
             class="mt-[18px] mb-4 font-heading text-[52px] leading-[1.2] font-[750] tracking-[-1.5px] max-md:text-[36px]"
           >
-            {{ t("landing.titleLine1") }}
+            {{ t("home.titleLine1") }}
             <br />
-            {{ t("landing.titleLine2") }}
+            {{ t("home.titleLine2") }}
           </h1>
           <p class="mb-7 text-md leading-[1.8] text-muted-foreground">
-            {{ t("landing.description") }}
+            {{ t("home.description") }}
           </p>
           <div class="flex flex-wrap gap-3">
-            <AppButton :to="{ name: 'register' }">{{ t("landing.primaryAction") }}</AppButton>
+            <AppButton :to="{ name: 'register' }">{{ t("home.primaryAction") }}</AppButton>
             <AppButton :to="{ name: 'sign-in' }" variant="secondary">
               {{ t("register.haveAccount") }}
             </AppButton>
@@ -90,17 +90,17 @@ const features: {
         aria-labelledby="how-it-works-title"
       >
         <h2 id="how-it-works-title" class="font-heading text-[34px] font-[750] max-md:text-[26px]">
-          {{ t("landing.howTitle") }}
+          {{ t("home.howTitle") }}
         </h2>
-        <p class="mt-2 mb-8 text-muted-foreground">{{ t("landing.howDescription") }}</p>
+        <p class="mt-2 mb-8 text-muted-foreground">{{ t("home.howDescription") }}</p>
         <ol class="grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
           <li v-for="number in steps" :key="number">
             <AppCard class="h-full p-[25px] shadow-card">
               <span class="text-xs font-semibold text-primary">
-                {{ t("landing.step", { number }) }}
+                {{ t("home.step", { number }) }}
               </span>
-              <h3 class="mt-2 mb-[9px] text-[16px]">{{ t(`landing.step${number}Title`) }}</h3>
-              <p class="text-sm">{{ t(`landing.step${number}Description`) }}</p>
+              <h3 class="mt-2 mb-[9px] text-[16px]">{{ t(`home.step${number}Title`) }}</h3>
+              <p class="text-sm">{{ t(`home.step${number}Description`) }}</p>
             </AppCard>
           </li>
         </ol>
@@ -111,17 +111,17 @@ const features: {
         aria-labelledby="features-title"
       >
         <h2 id="features-title" class="font-heading text-[34px] font-[750] max-md:text-[26px]">
-          {{ t("landing.featuresTitle") }}
+          {{ t("home.featuresTitle") }}
         </h2>
-        <p class="mt-2 mb-8 text-muted-foreground">{{ t("landing.featuresDescription") }}</p>
+        <p class="mt-2 mb-8 text-muted-foreground">{{ t("home.featuresDescription") }}</p>
         <ul class="grid grid-cols-3 gap-5 max-lg:grid-cols-2 max-md:grid-cols-1">
           <li v-for="{ key, icon, tone } in features" :key="key">
             <AppCard class="h-full p-[25px] shadow-card">
               <ItemIcon class="mb-[18px] text-[26px]" :tone="tone">
                 <AppIcon :name="icon" />
               </ItemIcon>
-              <h3 class="mb-[9px] text-[16px]">{{ t(`landing.${key}Title`) }}</h3>
-              <p class="text-sm">{{ t(`landing.${key}Description`) }}</p>
+              <h3 class="mb-[9px] text-[16px]">{{ t(`home.${key}Title`) }}</h3>
+              <p class="text-sm">{{ t(`home.${key}Description`) }}</p>
             </AppCard>
           </li>
         </ul>
@@ -132,17 +132,17 @@ const features: {
         aria-labelledby="faq-title"
       >
         <h2 id="faq-title" class="font-heading text-[34px] font-[750] max-md:text-[26px]">
-          {{ t("landing.faqTitle") }}
+          {{ t("home.faqTitle") }}
         </h2>
-        <p class="mt-2 mb-8 text-muted-foreground">{{ t("landing.faqDescription") }}</p>
+        <p class="mt-2 mb-8 text-muted-foreground">{{ t("home.faqDescription") }}</p>
         <AppCard v-for="number in questions" :key="number" class="mb-3 px-[25px] py-[18px]">
           <details class="group">
             <summary
               class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md font-semibold outline-offset-4 after:text-[20px] after:text-primary after:content-['+'] group-open:after:content-['−'] focus-visible:outline-2 focus-visible:outline-primary"
             >
-              {{ t(`landing.faq${number}Question`) }}
+              {{ t(`home.faq${number}Question`) }}
             </summary>
-            <p class="mt-3 text-sm">{{ t(`landing.faq${number}Answer`) }}</p>
+            <p class="mt-3 text-sm">{{ t(`home.faq${number}Answer`) }}</p>
           </details>
         </AppCard>
       </section>
@@ -151,12 +151,12 @@ const features: {
           class="rounded-[15px] border bg-hero px-9 py-[50px] text-center max-md:px-[22px] max-md:py-[35px]"
         >
           <h2 class="font-heading text-[34px] font-[750] max-md:text-[26px]">
-            {{ t("landing.finalTitle") }}
+            {{ t("home.finalTitle") }}
           </h2>
           <p class="mx-auto mt-3 mb-6 max-w-[520px] text-muted-foreground">
-            {{ t("landing.finalDescription") }}
+            {{ t("home.finalDescription") }}
           </p>
-          <AppButton :to="{ name: 'register' }">{{ t("landing.primaryAction") }}</AppButton>
+          <AppButton :to="{ name: 'register' }">{{ t("home.primaryAction") }}</AppButton>
         </div>
       </section>
     </main>

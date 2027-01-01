@@ -21,10 +21,21 @@ export const router = createRouter({
   routes: [
     {
       path: "/",
+      name: "home",
+      meta: { description: "home.metaDescription" },
+      component: () => import("./views/HomeView.vue"),
+    },
+    {
+      path: "/",
       component: GifterLayout,
       meta: { requiresAuth: true },
       children: [
-        { path: "", name: "home", component: DashboardView, meta: { title: "nav.home" } },
+        {
+          path: "dashboard",
+          name: "dashboard",
+          component: DashboardView,
+          meta: { title: "nav.dashboard" },
+        },
         {
           path: "wishlist",
           name: "wishlist",
@@ -64,12 +75,6 @@ export const router = createRouter({
       ],
     },
     {
-      path: "/welcome",
-      name: "welcome",
-      meta: { description: "landing.metaDescription" },
-      component: () => import("./views/LandingView.vue"),
-    },
-    {
       path: "/sign-in",
       name: "sign-in",
       component: SignInView,
@@ -107,10 +112,9 @@ export const router = createRouter({
 router.beforeEach((to) => {
   const { signedIn, currentUser } = useSession();
 
-  if (to.name === "home" && !signedIn.value) return { name: "welcome" };
-  if (to.name === "welcome" && signedIn.value) return { name: "home" };
+  if (to.name === "home" && signedIn.value) return { name: "dashboard" };
   if (to.meta.requiresAuth && !signedIn.value) return signInRoute(to.fullPath);
-  if (to.meta.guestOnly && signedIn.value) return { name: "home" };
+  if (to.meta.guestOnly && signedIn.value) return { name: "dashboard" };
   if (to.name === "user-wishlist" && to.params["userId"] === currentUser.value?.id) {
     return { name: "wishlist" };
   }

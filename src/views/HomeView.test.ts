@@ -1,16 +1,16 @@
 import { mount, RouterLinkStub } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
-import LandingView from "./LandingView.vue";
+import HomeView from "./HomeView.vue";
 
 function targets(view: ReturnType<typeof mountView>) {
   return view.findAllComponents(RouterLinkStub).map((link) => link.props("to"));
 }
 
 function mountView() {
-  return mount(LandingView, { global: { stubs: { RouterLink: RouterLinkStub } } });
+  return mount(HomeView, { global: { stubs: { RouterLink: RouterLinkStub } } });
 }
 
-describe("LandingView", () => {
+describe("HomeView", () => {
   it("explains the idea under a single main heading", () => {
     const view = mountView();
 
@@ -79,7 +79,7 @@ describe("LandingView", () => {
   });
 
   it("offers a way past the header to the content", async () => {
-    const view = mount(LandingView, {
+    const view = mount(HomeView, {
       attachTo: document.body,
       global: { stubs: { RouterLink: RouterLinkStub } },
     });

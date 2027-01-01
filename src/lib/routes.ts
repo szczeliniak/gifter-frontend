@@ -12,5 +12,7 @@ export function signInRoute(returnTo?: string): RouteLocationRaw {
 
 /** Where to go after signing in. The value comes from the address, so only a path is accepted. */
 export function returnTarget(redirect: unknown): RouteLocationRaw {
-  return typeof redirect === "string" && /^\/(?!\/)/.test(redirect) ? redirect : { name: "home" };
+  return typeof redirect === "string" && /^\/(?!\/)/.test(redirect)
+    ? redirect
+    : { name: "dashboard" };
 }

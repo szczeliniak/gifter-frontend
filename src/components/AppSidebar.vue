@@ -10,7 +10,7 @@ import UserAvatar from "./UserAvatar.vue";
 const { currentUser } = useSession();
 const { t } = useI18n();
 const links: { to: RouteLocationRaw; icon: IconName; label: MessageKey }[] = [
-  { to: { name: "home" }, icon: "home", label: "nav.home" },
+  { to: { name: "dashboard" }, icon: "dashboard", label: "nav.dashboard" },
   { to: { name: "wishlist" }, icon: "wishlist", label: "nav.wishlist" },
   { to: { name: "friends" }, icon: "friends", label: "nav.friends" },
   { to: { name: "reservations" }, icon: "reservations", label: "nav.reservations" },
@@ -22,7 +22,7 @@ const links: { to: RouteLocationRaw; icon: IconName; label: MessageKey }[] = [
   <aside
     class="fixed inset-y-0 left-0 z-30 flex w-[240px] flex-col border-r bg-card px-6 pt-[38px] pb-[22px] max-lg:w-[210px] max-lg:px-[18px] max-lg:py-[30px] max-md:static max-md:block max-md:h-auto max-md:w-full max-md:border-r-0 max-md:border-b max-md:px-5 max-md:pt-3.5 max-md:pb-0 xl:w-[260px]"
   >
-    <BrandLogo :to="{ name: 'home' }" />
+    <BrandLogo :to="{ name: 'dashboard' }" />
     <div
       class="mt-[17px] mb-[42px] text-2xs leading-[1.6] tracking-[1px] text-muted-foreground max-md:hidden"
     >

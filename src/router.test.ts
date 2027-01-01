@@ -10,21 +10,22 @@ afterEach(async () => {
 });
 
 describe("router guard", () => {
-  it("shows a guest the welcome page instead of the dashboard", async () => {
+  it("shows a guest the home page and keeps the dashboard behind sign-in", async () => {
     await router.push("/");
-    expect(router.currentRoute.value.name).toBe("welcome");
+    expect(router.currentRoute.value.name).toBe("home");
 
-    await router.push("/welcome");
-    expect(router.currentRoute.value.name).toBe("welcome");
+    await router.push("/dashboard");
+    expect(router.currentRoute.value.name).toBe("sign-in");
   });
 
-  it("sends a signed-in user from the welcome page to the dashboard", async () => {
+  it("sends a signed-in user from the home page to the dashboard", async () => {
     startSession("token", { id: "1", name: "Alex", color: "PEACH" });
     await router.push("/history");
 
-    await router.push("/welcome");
+    await router.push("/");
 
-    expect(router.currentRoute.value.name).toBe("home");
+    expect(router.currentRoute.value.name).toBe("dashboard");
+    expect(router.currentRoute.value.fullPath).toBe("/dashboard");
   });
 
   it("sends a guest from a protected page to sign-in", async () => {
@@ -39,7 +40,7 @@ describe("router guard", () => {
     expect(router.currentRoute.value.query).toEqual({ redirect: "/users/2/wishlist" });
 
     await router.push("/");
-    expect(router.currentRoute.value.name).toBe("welcome");
+    expect(router.currentRoute.value.name).toBe("home");
     expect(router.currentRoute.value.query).toEqual({});
   });
 
@@ -50,16 +51,17 @@ describe("router guard", () => {
 
     await router.push("/sign-in");
 
-    expect(router.currentRoute.value.name).toBe("home");
+    expect(router.currentRoute.value.name).toBe("dashboard");
   });
 
-  it("sends unknown addresses to the dashboard, or to the welcome page for a guest", async () => {
-    await router.push("/nowhere");
-    expect(router.currentRoute.value.name).toBe("welcome");
-
-    startSession("token", { id: "1", name: "Alex", color: "PEACH" });
+  it("sends unknown addresses to the dashboard, or to the home page for a guest", async () => {
     await router.push("/nowhere");
     expect(router.currentRoute.value.name).toBe("home");
+
+    startSession("token", { id: "1", name: "Alex", color: "PEACH" });
+    await router.push("/history");
+    await router.push("/nowhere");
+    expect(router.currentRoute.value.name).toBe("dashboard");
   });
 
   it("keeps the own wishlist under one address", async () => {
@@ -81,7 +83,7 @@ describe("router guard", () => {
     await router.push("/history");
     await router.push("/register");
 
-    expect(router.currentRoute.value.name).toBe("home");
+    expect(router.currentRoute.value.name).toBe("dashboard");
   });
 
   it("opens email verification with and without a session", async () => {
@@ -103,7 +105,7 @@ describe("router guard", () => {
 
     startSession("token", { id: "1", name: "Alex", color: "PEACH" });
     await router.push("/forgot-password");
-    expect(router.currentRoute.value.name).toBe("home");
+    expect(router.currentRoute.value.name).toBe("dashboard");
     await router.push("/reset-password?token=abc");
     expect(router.currentRoute.value.name).toBe("reset-password");
   });

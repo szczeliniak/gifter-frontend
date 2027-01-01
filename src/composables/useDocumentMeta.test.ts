@@ -17,7 +17,7 @@ async function open(path: string) {
     routes: [
       { path: "/", component: Page },
       { path: "/history", component: Page, meta: { title: "nav.history" } },
-      { path: "/welcome", component: Page, meta: { description: "landing.metaDescription" } },
+      { path: "/home", component: Page, meta: { description: "home.metaDescription" } },
     ],
   });
   await router.push(path);
@@ -43,7 +43,7 @@ describe("useDocumentMeta", () => {
   });
 
   it("uses the title and the description the page has of its own", async () => {
-    await open("/welcome");
+    await open("/home");
 
     expect(document.title).toBe("Gifter — Thoughtful giving");
     expect(description()).toContain("without doubling up");

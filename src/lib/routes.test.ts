@@ -29,7 +29,7 @@ describe("returnTarget", () => {
   it.each([undefined, null, "", "friends", "//evil.example", "https://evil.example", ["/a"]])(
     "goes home instead of %j",
     (value) => {
-      expect(returnTarget(value)).toEqual({ name: "home" });
+      expect(returnTarget(value)).toEqual({ name: "dashboard" });
     },
   );
 });

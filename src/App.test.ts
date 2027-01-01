@@ -90,7 +90,7 @@ describe("App session redirects", () => {
     mocks.signedIn.value = true;
     await nextTick();
 
-    expect(mocks.push).toHaveBeenCalledExactlyOnceWith({ name: "home" });
+    expect(mocks.push).toHaveBeenCalledExactlyOnceWith({ name: "dashboard" });
   });
 
   it("stays put on a page open to everyone", async () => {

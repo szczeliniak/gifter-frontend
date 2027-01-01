@@ -11,7 +11,7 @@ afterEach(async () => {
   await router.push("/sign-in");
 });
 
-async function mountSidebar(path = "/") {
+async function mountSidebar(path = "/dashboard") {
   startSession("token", { id: "me", name: "Alex Kim", color: "PEACH" });
   await router.push(path);
   return mount(AppSidebar, { global: { plugins: [router] } });
@@ -24,7 +24,7 @@ describe("AppSidebar", () => {
     const sidebar = await mountSidebar();
 
     expect(sidebar.findAll("nav a").map((anchor) => anchor.attributes("href"))).toEqual([
-      "/",
+      "/dashboard",
       "/wishlist",
       "/friends",
       "/reservations",
